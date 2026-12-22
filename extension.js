@@ -6,7 +6,7 @@ const fs=require('node:fs');
 const {load,Unsupported}=require('./src/local');
 const {controller}=require('./src/controller');
 const examples=require('./src/demo.json');
-const macURL='https://scrollytellinggenerator.com/mac?utm_source=open_vsx&utm_medium=extension&utm_campaign=codebook';
+const macURL='https://apps.apple.com/us/app/stattabledesk-sav-dta/id6841832475?mt=12';
 const formats=['sav','zsav','dta'];
 function frame(){
   const nonce=crypto.randomBytes(24).toString('base64');
@@ -110,6 +110,7 @@ function register(vscode,context){
   for(const mode of ['open','compare','demo']){
     context.subscriptions.push(vscode.commands.registerCommand('surveyLens.'+mode,(uri,selected)=>open(vscode,context,mode,uri,selected)));
   }
+  context.subscriptions.push(vscode.commands.registerCommand('surveyLens.openDesktopApp',()=>vscode.env.openExternal(vscode.Uri.parse(macURL))));
 }
 function activate(context){register(require('vscode'),context);}
 module.exports={activate,register,frame,local,saveNew};

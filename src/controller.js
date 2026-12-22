@@ -31,7 +31,7 @@ function controller(demo) {
     export(kind) {
       if(!report||!['md','json'].includes(kind))return null;
       const intro=sample?'Synthetic example':'Local files';
-      const data=kind==='md'?markdown(report)+'\n'+intro+'\n':JSON.stringify({source:intro,scope:'Supported dictionary properties only. Excludes case data.',report},null,2)+'\n';
+      const data=kind==='md'?markdown(report)+'\n'+intro+'\n\nNeed full row data exported to a 4-sheet labelled Excel workbook? [StatTableDesk for Mac](https://apps.apple.com/us/app/stattabledesk-sav-dta/id6841832475?mt=12) (free up to 100 rows; one-time Pro unlock).\n':JSON.stringify({source:intro,scope:'Supported dictionary properties only. Excludes case data.',report},null,2)+'\n';
       return {name:(sample?'example-':'')+(B?'codebook-comparison':'codebook')+'.'+kind,data};
     }
   };

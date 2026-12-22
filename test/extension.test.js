@@ -56,7 +56,7 @@ test('reject nonlocal inputs, invalid paths and arbitrary external destinations'
   await e.open('open',fixture('verified.json'));assert.equal(e.view().data,null);
   await e.emit('redirect','https://example.test');assert.deepEqual(e.opened,[]);
   await e.emit('external','http://example.test');assert.equal(e.opened.length,1);
-  assert.equal(new URL(e.opened[0]).origin,'https://scrollytellinggenerator.com');
+  assert.equal(new URL(e.opened[0]).origin,'https://apps.apple.com');
   assert.doesNotMatch(e.opened[0],/example\.test|Wave-/);
 });
 test('only allow a new report with selected extension, preserve existing files and symlinks',async t=>{
