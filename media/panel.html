@@ -1,0 +1,62 @@
+<main id="app" aria-label="Survey Lens">
+  <header class="bar line">
+    <div class="brand line"><svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true"><rect x="1" y="1" width="30" height="30" rx="9" fill="currentColor"/><path d="M9 10h14M9 16h6M9 22h5M17 21l2 2 5-7" stroke="white" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/></svg>Survey Lens</div>
+    <div class="line util">
+      <span class="private line"><svg width="15" height="16" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2.5" y="8.5" width="13" height="10" rx="2.5"/><path d="M5 8V5a4 4 0 0 1 8 0v3m-4 5v2"/></svg>Local only</span>
+      <button id="help" class="plain" aria-label="How to use Survey Lens" title="Help and format support">Help</button>
+      <button id="example" class="plain">Try example</button>
+    </div>
+  </header>
+  <section id="intro" class="line">
+    <div><h1 id="headline">Compare survey codebooks</h1>
+      <p id="subtitle">Check labels and missing codes before combining survey waves.</p></div>
+    <div id="actions" class="line">
+      <button id="report" class="primary line" disabled><svg width="17" height="17" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 12v3h12v-3M9 2v10m-4-4 4 4 4-4"/></svg>Save report</button>
+      <button id="clear" class="secondary" disabled>Clear</button>
+    </div>
+  </section>
+  <div id="files">
+    <button class="source line" id="open-a" data-slot="a"><span class="tile">A</span><span class="fileinner"><strong id="name-a">Open first file</strong><span id="details-a">SAV, ZSAV or DTA</span></span><span class="pick">Choose</span></button>
+    <button class="source line" id="open-b" data-slot="b"><span class="tile">B</span><span class="fileinner"><strong id="name-b">Compare with a second file</strong><span id="details-b">Optional</span></span><span class="pick">Choose</span></button>
+  </div>
+  <div id="message" role="status" aria-live="polite"></div>
+  <div id="warning" role="alert" hidden></div>
+  <section id="demo" hidden><span class="pill">Example</span><p><strong>Same 120 records, two different means.</strong> Counting the 20 skips coded −99 drops the mean from 3 to −14. <button id="show-risk" class="link">Check the rating field</button> Choose your own file to replace both examples.</p></section>
+  <div id="summary" class="line" hidden></div>
+  <section id="work" hidden>
+    <aside aria-label="Variables">
+      <div class="tools">
+        <div class="find"><svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="1.8" fill="none" aria-hidden="true"><circle cx="8.4" cy="8.4" r="5.9"/><path d="m13 13 5 5"/></svg><input id="query" type="search" maxlength="100" placeholder="Find a variable or label" aria-label="Find a variable or label"></div>
+        <div id="filters" class="line" aria-label="Filter variables"></div>
+      </div>
+      <div id="list" aria-label="Variable list"></div>
+      <div id="pages" class="line"></div>
+    </aside>
+    <article id="detail" tabindex="-1" aria-label="Selected variable"></article>
+  </section>
+  <div id="starter" hidden>Choose the first file to view its dictionary. Add a second file to compare the definitions.</div>
+  <footer id="foot">
+    <div id="scope"></div>
+    <details id="mac"><summary>Need the data rows in Excel or CSV?</summary>
+      <p>StatTableDesk for Mac opens SAV and DTA files locally. Free exports include up to 100 rows. Pro adds full and batch exports. The direct license is US$24.99 once. Requires macOS 14 or later.</p>
+      <button id="external" class="link">Visit StatTableDesk for Mac ↗</button>
+    </details>
+  </footer>
+  <dialog id="dialog">
+    <form method="dialog"><button id="close" aria-label="Close dialog">×</button></form>
+    <div id="guide">
+      <h2>Read a file or compare two waves</h2>
+      <p>Choose A for the original file. Add B to see what changed. Files are matched by exact variable names, including capitalization. Renamed fields appear as separate removals and additions.</p>
+      <p>Check changed meanings, missing codes and field types before merging. Review spelling and storage separately. The tool reads dictionary metadata. No individual responses are compared. Verify the questionnaire and observed data separately.</p>
+      <p>SPSS SAV and ZSAV support standard dictionaries and short-string label rules. Very long string extensions are unsupported. Stata releases 117, 118 and 119 are supported. Stata 117 uses Windows-1252. Limits include 20,000 variables, 60,000 label entries and 12 MiB per dictionary. Some extended records are unsupported. A readable dictionary cannot establish whether the response data is intact.</p>
+      <p>Files stay on this machine. The optional Mac product link opens a website in your browser. Reports can include sensitive question text and labels. Check them before sharing. No analytics or accounts.</p>
+      <button id="close-guide" class="primary">Got it</button>
+    </div>
+    <div id="export" hidden>
+      <h2>Save a local report</h2>
+      <p>Reports include question text, codes and labels. They exclude case rows and source paths. Review before sharing.</p>
+      <button id="save-md" class="secondary option">Markdown <small>Readable summary for a project or review</small></button>
+      <button id="save-json" class="secondary option">JSON <small>Full structured dictionary and detected changes</small></button>
+    </div>
+  </dialog>
+</main>

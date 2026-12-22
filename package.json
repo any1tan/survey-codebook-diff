@@ -1,0 +1,100 @@
+{
+  "name": "survey-codebook-diff",
+  "displayName": "Survey Lens — SPSS & Stata Codebook Diff",
+  "description": "Compare SPSS SAV, ZSAV and Stata DTA codebooks locally. Find changed value labels and missing codes, then save a Markdown or JSON report.",
+  "version": "1.0.0",
+  "publisher": "any1tan",
+  "license": "MIT",
+  "homepage": "https://scrollytellinggenerator.com/mac",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/any1tan/survey-codebook-diff.git"
+  },
+  "bugs": {
+    "url": "https://github.com/any1tan/survey-codebook-diff/issues"
+  },
+  "engines": {
+    "vscode": "^1.85.0",
+    "node": ">=18.0.0"
+  },
+  "categories": [
+    "Data Science",
+    "Visualization"
+  ],
+  "keywords": [
+    "spss",
+    "stata",
+    "sav",
+    "zsav",
+    "dta",
+    "survey",
+    "codebook",
+    "value labels",
+    "data dictionary"
+  ],
+  "icon": "media/icon.png",
+  "main": "./extension.js",
+  "extensionKind": [
+    "ui"
+  ],
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": true
+    },
+    "virtualWorkspaces": {
+      "supported": false
+    }
+  },
+  "contributes": {
+    "commands": [
+      {
+        "command": "surveyLens.open",
+        "title": "Open Survey Dictionary",
+        "category": "Survey Lens"
+      },
+      {
+        "command": "surveyLens.compare",
+        "title": "Compare Two Survey Codebooks",
+        "category": "Survey Lens"
+      },
+      {
+        "command": "surveyLens.demo",
+        "title": "Try the Missing Codes Example",
+        "category": "Survey Lens"
+      }
+    ],
+    "menus": {
+      "explorer/context": [
+        {
+          "when": "resourceScheme == file && !explorerResourceIsFolder && resourceExtname =~ /^\\.(sav|zsav|dta)$/i",
+          "command": "surveyLens.open",
+          "group": "navigation@7"
+        },
+        {
+          "when": "resourceScheme == file && !explorerResourceIsFolder && resourceExtname =~ /^\\.(sav|zsav|dta)$/i",
+          "command": "surveyLens.compare",
+          "group": "navigation@8"
+        }
+      ]
+    }
+  },
+  "files": [
+    "extension.js",
+    "src/controller.js",
+    "src/model.js",
+    "src/read.js",
+    "src/local.js",
+    "src/demo.json",
+    "media/panel.css",
+    "media/panel.html",
+    "media/ui.js",
+    "media/host.js",
+    "media/icon.png",
+    "LICENSE",
+    "README.md",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  }
+}

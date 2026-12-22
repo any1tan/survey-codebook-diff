@@ -1,0 +1,190 @@
+[
+  {
+    "name": "Example 1.sav",
+    "dict": {
+      "format": "SPSS SAV",
+      "rows": 120,
+      "warnings": [],
+      "variables": [
+        {
+          "name": "record_id",
+          "type": "number",
+          "storage": "double",
+          "label": "Synthetic response number",
+          "format": "F8.2",
+          "values": [],
+          "missing": []
+        },
+        {
+          "name": "channel",
+          "type": "number",
+          "storage": "double",
+          "label": "Survey channel",
+          "format": "F8.2",
+          "values": [
+            [
+              "1",
+              "Web"
+            ],
+            [
+              "2",
+              "Store"
+            ]
+          ],
+          "missing": []
+        },
+        {
+          "name": "overall_rating",
+          "type": "number",
+          "storage": "double",
+          "label": "Overall service rating",
+          "format": "F8.2",
+          "values": [
+            [
+              "1",
+              "Very low"
+            ],
+            [
+              "2",
+              "Low"
+            ],
+            [
+              "3",
+              "Neutral"
+            ],
+            [
+              "4",
+              "High"
+            ],
+            [
+              "5",
+              "Very high"
+            ],
+            [
+              "-99",
+              "Skipped"
+            ]
+          ],
+          "missing": [
+            [
+              "-99"
+            ]
+          ]
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "storage": "A8",
+          "label": "City / 城市 🗺",
+          "format": "A8",
+          "values": [],
+          "missing": []
+        },
+        {
+          "name": "period",
+          "type": "number",
+          "storage": "double",
+          "label": "Quarter",
+          "format": "F8.2",
+          "values": [],
+          "missing": []
+        }
+      ],
+      "family": "sav"
+    }
+  },
+  {
+    "name": "Example 2.sav",
+    "dict": {
+      "format": "SPSS SAV",
+      "rows": 120,
+      "warnings": [],
+      "variables": [
+        {
+          "name": "record_id",
+          "type": "number",
+          "storage": "double",
+          "label": "Synthetic response number",
+          "format": "F8.2",
+          "values": [],
+          "missing": []
+        },
+        {
+          "name": "channel",
+          "type": "number",
+          "storage": "double",
+          "label": "Survey channel",
+          "format": "F8.2",
+          "values": [
+            [
+              "1",
+              "Store"
+            ],
+            [
+              "2",
+              "Web"
+            ],
+            [
+              "3",
+              "Phone"
+            ]
+          ],
+          "missing": []
+        },
+        {
+          "name": "overall_rating",
+          "type": "number",
+          "storage": "double",
+          "label": "Delivery rating",
+          "format": "F8.2",
+          "values": [
+            [
+              "1",
+              "Very low"
+            ],
+            [
+              "2",
+              "Low"
+            ],
+            [
+              "3",
+              "Neutral"
+            ],
+            [
+              "4",
+              "High"
+            ],
+            [
+              "5",
+              "Very high"
+            ],
+            [
+              "-99",
+              "Skipped"
+            ]
+          ],
+          "missing": []
+        },
+        {
+          "name": "city",
+          "type": "string",
+          "storage": "A8",
+          "label": "City / 城市 🗺",
+          "format": "A8",
+          "values": [],
+          "missing": []
+        },
+        {
+          "name": "quarter",
+          "type": "number",
+          "storage": "double",
+          "label": "Quarter",
+          "format": "F8.2",
+          "values": [],
+          "missing": []
+        }
+      ],
+      "family": "sav"
+    }
+  }
+]
